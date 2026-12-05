@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gprmax-workbench"
+version = "0.1.1"
+description = "Local Python GPR workbench with a unified NiceGUI interface and versioned experiments"
+requires-python = ">=3.11,<3.14"
+dependencies = ["pydantic>=2.10,<3", "nicegui>=3,<4", "psutil>=6,<8", "httpx>=0.27,<1", "keyring>=25,<26",
+                "gprMax==4.0.2", "h5py>=3.11,<4", "numpy>=1.26,<3",
+                "deepagents==0.7.44", "langchain-openai==1.8.6", "langgraph-checkpoint-sqlite==3.1.3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "jsonschema>=4.23,<5", "playwright>=1.50,<2"]
+mac-metal = ["gprMax[metal]==4.0.2; sys_platform == 'darwin'"]
+win-cuda = ["gprMax[cuda]==4.0.2; sys_platform == 'win32'"]
+
+[project.scripts]
+gpr-workbench = "gpr_workbench.cli:main"
+gpr-ui = "gpr_workbench.ui.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gpr_workbench"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src/gpr_workbench",
+  "/tests",
+  "/examples",
+  "/scripts",
+  "/.github/workflows",
+  "/.gitignore",
+  "/.gitattributes",
+  "/.python-version",
+  "/README.md",
+  "/docs/assets",
+  "/pyproject.toml",
+  "/uv.lock",
+  "/tools/build_registry.py",
+  "/tools/build_release.py",
+  "/tools/verify_delivery.py",
+  "/tools/verify_startup.py",
+  "/tools/verify_ui.py",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.uv]
+index-url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+
+[[tool.uv.index]]
+name = "gprmax-official"
+url = "https://pypi.org/simple"
+explicit = true
+
+[tool.uv.sources]
+gprmax = { index = "gprmax-official" }

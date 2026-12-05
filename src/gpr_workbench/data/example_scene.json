@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "engine_version": "4.0.2",
+  "display_name": "Buried Metal Pipe in Wet Sand",
+  "domain": {"size": ["600 mm", "500 mm", "inf"], "mode": "TM"},
+  "grid": {"spacing": ["2 mm", "2 mm", "2 mm"]},
+  "time_window": {"time": "12 ns"},
+  "materials": [
+    {"id": "wet_sand", "display_name": "Wet Sand", "er": 9, "se": "10 mS/m", "mr": 1, "sm": 0,
+     "provenance": "Default example constitutive assumption; not yet calibrated against measurements or literature"}
+  ],
+  "waveforms": [{"id": "pulse", "wave_type": "ricker", "amp": 1, "freq": "800 MHz"}],
+  "sources": [
+    {"kind": "hertzian_dipole", "position": ["100 mm", "420 mm", "inf"], "polarisation": "z", "waveform_id": "pulse"}
+  ],
+  "receivers": [{"id": "rx", "position": ["120 mm", "420 mm", "inf"], "outputs": ["Ez"]}],
+  "geometry": [
+    {"kind": "box", "id": "soil", "display_name": "Wet Sand Half-Space", "p1": [0, 0, "inf"],
+     "p2": ["600 mm", "400 mm", "inf"], "material_id": "wet_sand"},
+    {"kind": "cylinder", "id": "pipe", "display_name": "Buried PEC Pipe", "p1": ["300 mm", "200 mm", 0],
+     "p2": ["300 mm", "200 mm", "inf"], "radius": "30 mm", "material_id": "pec", "averaging": "n"}
+  ],
+  "pml_cells": [10, 10, 0, 10, 10, 0],
+  "acquisition": {"traces": 1, "source_step": [0, 0, 0], "receiver_step": [0, 0, 0]},
+  "execution": {"backend": "cpu", "precision": "single", "omp_threads": 4},
+  "result_intent": "a_scan"
+}
